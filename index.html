@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كتالوج خدمة العملاء - هوية بيتك</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0d1b2a;
+            font-family: 'Cairo', sans-serif;
+            color: #1a1a1a;
+        }
+        .book-container {
+            background-color: #fdfaf6;
+            border: 8px double #003554;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 50px;
+            position: relative;
+            min-height: 100vh;
+        }
+        .book-header {
+            text-align: center;
+            border-bottom: 2px solid #003554;
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+        .book-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.8rem;
+            color: #003554;
+            font-weight: bold;
+        }
+        .section-title {
+            font-family: 'Amiri', serif;
+            color: #003554;
+            border-right: 5px solid #003554;
+            padding-right: 15px;
+            margin: 40px 0 20px 0;
+            font-size: 1.6rem;
+            font-weight: bold;
+            background: rgba(0, 53, 84, 0.05);
+            padding: 10px 15px 10px 10px;
+            border-radius: 4px;
+        }
+        .qa-box {
+            background: rgba(0, 53, 84, 0.03);
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 20px;
+            border-right: 3px solid #003554;
+            transition: 0.2s ease-in-out;
+            page-break-inside: avoid;
+        }
+        .qa-box:hover {
+            background: rgba(0, 53, 84, 0.06);
+            transform: translateX(-5px);
+        }
+        /* تمييز أسئلة النصب والاحتيال */
+        .qa-box.fraud-alert {
+            border-right: 3px solid #c0392b;
+            background: rgba(192, 57, 43, 0.04);
+        }
+        .qa-box.fraud-alert:hover {
+            background: rgba(192, 57, 43, 0.08);
+        }
+        .qa-box.fraud-alert .question {
+            color: #c0392b;
+        }
+        .question {
+            font-weight: 700;
+            color: #003554;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        .answer {
+            color: #222;
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+        .copy-btn {
+            background: #003554;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            float: left;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+        }
+        .copy-btn:hover {
+            background: #0d1b2a;
+        }
+        .fraud-copy-btn {
+            background: #c0392b;
+        }
+        .fraud-copy-btn:hover {
+            background: #922b21;
+        }
+        .sidebar-deco {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 20px;
+            background: linear-gradient(to right, #003554, transparent);
+            left: 0;
+        }
+        .footer-info {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+        .fraud-badge {
+            display: inline-block;
+            background: #c0392b;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @media (max-width: 1024px) {
+            .book-container { padding: 30px; margin: 20px; }
+            .grid-cols-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="book-container">
+        <div class="sidebar-deco"></div>
+        
+        <!-- Header -->
+        <div class="book-header">
+            <img src="logo1.png" alt="Logo" class="mx-auto mb-4 w-36" onerror="this.src='https://via.placeholder.com/150?text=Logo'">
+            <h1 class="book-title">الكتالوج الشامل لسفراء خدمة العملاء</h1>
+            <p class="text-gray-600 italic mt-2 text-lg">"المرجع الكامل: من التعريف بالشركة إلى إدارة أصعب الأزمات - الإصدار الذهبي الموسع"</p>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="grid grid-cols-2 gap-10">
+            
+            <!-- العمود الأول -->
+            <div>
+                <!-- القسم الأول: الهوية، الشركة والمصنع -->
+                <h2 class="section-title">1. بطاقة تعريف الشركة والمواصفات الفنية</h2>
+                
+                <div class="qa-box clearfix">
+                    <span class="question">من أنتم؟ وما هي بياناتكم الرسمية؟ (لتعزيز الثقة)</span>
+                    <div class="answer" id="q_info1">
+                        "حياك الله يا غالي. نحن براند (هوية بيتك) متخصصون في تصميم وتركيب لوحات العناوين المبتكرة اللي تبيض الوجه. متجرنا موثق ورسمي، السجل التجاري: (1010460174) والرقم الضريبي: (310236446600003). مصنعنا يقع في مدينة ينبع ونخدم كافة مناطق المملكة."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info1')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">وش نوع القص؟ والمواد المستخدمة؟</span>
+                    <div class="answer" id="q_info2">
+                        "شغلنا يعتمد على الدقة والاحترافية. يتم قص اللوحة بـ (ليزر دقيق جداً) لضمان حواف ناعمة واحترافية. المادة المستخدمة هي (استانلس ستيل 304) المقاوم للصدأ، واللوحة الخلفية مطلية بدهان (باودر كوتينج - Powder Coating) المخصص لتحمل أقسى ظروف الطقس والأشعة."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info2')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">وش لون المسامير (البراغي) اللي بتجي مع اللوحة؟</span>
+                    <div class="answer" id="q_info3">
+                        "بالنسبة لبراغي التثبيت يا غالي، لونها غير ثابت ويعتمد على المتوفر في المصنع وقت تجهيز طلبك. قد تكون سوداء، فضية، أو ذهبية. وفي كل الأحوال يتم اختيارها بحيث تندمج مع تصميم اللوحة وتزيد من فخامتها على جدار بيتك."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info3')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل اللوحة تصدي أو تتأثر بالغبار والشمس؟</span>
+                    <div class="answer" id="q_info4">
+                        "أبداً يا غالي، تطمن. اللوحة مصنوعة من الاستانلس ستيل غير القابل للصدأ، ومصممة خصيصاً لمقاومة الأتربة، الغبار، وأشعة الشمس المباشرة. تعيش معك عمر طويل وتبقى كأنها جديدة."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info4')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">كم وزن اللوحة؟ وهل تأثر على الجدار؟</span>
+                    <div class="answer" id="q_info5">
+                        "وزن اللوحة مدروس جداً وخفيف (حوالي 1 إلى 2 كيلو حسب المقاس). وهي مصممة بحيث تكون متينة جداً لكن بدون ما تشكل أي ثقل أو خطر على الجدار، حتى لو كان ديكور أو حجر."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info5')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل عندكم ضمان على اللوحة؟ وكم مدته؟</span>
+                    <div class="answer" id="q_info6">
+                        "أكيد يا غالي! لأننا واثقين من جودة مصنعنا، نعطيك ضمان ذهبي شامل لمدة 5 سنوات ضد الصدأ، وتغير اللون، وعيوب الصناعة. اللوحة لك وللزمن."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info6')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل اللوحة فيها إضاءة LED؟</span>
+                    <div class="answer" id="q_info7">
+                        "حالياً لوحاتنا تعتمد على الفخامة الكلاسيكية (بدون إضاءة داخلية). ومصممة ببروز يعطي انعكاسات وظلال رائعة مع إضاءة السور الخارجية، وتكون واضحة جداً وتلفت الانتباه."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info7')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل أقدر أشوف عينة من شغلكم على الطبيعة قبل أطلب؟</span>
+                    <div class="answer" id="q_info8">
+                        "تقدر تشوف عشرات الصور والفيديوهات الواقعية من تصوير عملائنا بعد التركيب في حسابنا على إنستقرام أو المتجر. للأسف ما عندنا معرض عرض حالياً لأن مصنعنا بينبع والبيع إلكتروني لخدمة كل مناطق المملكة."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info8')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل تقدرون تكتبون الاسم بالإنجليزي أو لغة ثانية؟</span>
+                    <div class="answer" id="q_info9">
+                        "أبشر، نقدر ننفذ أي لغة تبيها. اكتب لنا الاسم أو الكلمة باللغة الإنجليزية في الملاحظات، والمصمم بيضبطها لك بأجمل خط ويرسلها لك كبروفة قبل القص."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info9')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل اللوحة مناسبة للبيئات الساحلية (رطوبة وملوحة)؟</span>
+                    <div class="answer" id="q_info10">
+                        "تماماً يا غالي! الاستانلس ستيل 304 اللي نستخدمه هو الأنسب بالضبط لبيئة الخليج والمناطق الساحلية. مقاوم للملح والرطوبة العالية. كثير من عملائنا في جدة، الدمام، والجبيل يستخدمونها وما تأثرت أبداً."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info10')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل اللوحة تتأثر إذا غسلتها بالماء أو الكارشر؟</span>
+                    <div class="answer" id="q_info11">
+                        "لا أبداً، صممت لتتحمل! تقدر تنظفها بالماء والكارشر براحتك. الكوتينج الخارجي ثابت ومقاوم. بس ننصحك بعدم استخدام مواد كيميائية حامضية بالقرب من اللوحة للحفاظ على لمعانها على المدى الطويل."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info11')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">من أين أعرف أن المتجر موثوق وليس متجر وهمي؟</span>
+                    <div class="answer" id="q_info12">
+                        "سؤال في محله ويدل على وعيك. تقدر تتحقق بنفسك: (1) ادخل منصة مرسول وابحث عن سجلنا التجاري (1010460174). (2) شوف تقييمات عملائنا الحقيقية على جوجل ومتجر سلة. (3) حساباتنا الرسمية على منصات التواصل فيها آلاف المتابعين وعشرات الفيديوهات من العملاء الحقيقيين. نحن هنا ومفتوحين."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info12')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل المقاسات ثابتة أم تقدرون تفصلون أي مقاس؟</span>
+                    <div class="answer" id="q_info13">
+                        "عندنا مقاسات ستاندرد جاهزة تناسب أغلب البيوت. لكن كمان نقدر نفصل لك أي مقاس تبيه، سواء أكبر أو أصغر. اختار أقرب مقاس من المتجر وحدد في الملاحظات المقاس اللي بخاطرك وبنسعّر الفرق لك."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info13')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل اللوحة تصلح للداخل (باب الغرفة أو المطبخ)؟</span>
+                    <div class="answer" id="q_info14">
+                        "بالطبع! اللوحة تبدو فخمة على أي سطح سواء داخلي أو خارجي. كثير من العملاء يطلبونها كديكور داخلي على باب المجلس أو المدخل الداخلي. ممكن نصمم لك اسم العائلة أو كلمة مميزة تليق بالمكان."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_info14')">نسخ الرد</button>
+                </div>
+
+                <!-- القسم الثاني: المبيعات، التسعير والخصومات -->
+                <h2 class="section-title">2. المبيعات، التسعير، والخصومات (يدوياً)</h2>
+                
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يبي خصم للوحة سعرها أقل من 200 ريال؟</span>
+                    <div class="answer" id="q_sale1">
+                        "تستاهل كل خير يا غالي! تقديراً لتواصلك معنا، بنسوي لك خصم خاص من طرفنا بنسبة 5% على الفاتورة الحين عشان نعتمد لك الطلب. وش رايك أصدر لك الفاتورة وتتم الدفع؟"
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale1')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يطلب لوحة أعلى من 200 ريال ويبي خصم أقوى؟</span>
+                    <div class="answer" id="q_sale2">
+                        "أبشر بالسعد! لأن لوحتك من الفئة المميزة (أعلى من 200 ريال)، ولأنك صامل، بنعتمد لك خصم إضافي يوصل لـ 10%. بنجهز لك الفاتورة المعدلة الحين عشان يروح طلبك للمصمم مباشرة."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale2')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يطلب 3 لوحات (أو أكثر) للبيت أو العائلة؟</span>
+                    <div class="answer" id="q_sale3">
+                        "ما شاء الله، خيار موفق! لطلبك المميّز (أكثر من لوحة)، يطبق عليك خصم 10% مباشرة كدعم منا. وفي حال كانت الكمية كبيرة جداً، أرسل لي العدد وبحوله للإدارة لعمل خصم خاص بالمشاريع."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale3')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل وجد سعر أقل عند متجر منافس؟ (مهم جداً)</span>
+                    <div class="answer" id="q_sale4">
+                        "جودتنا تتحدث عن نفسها، لكن يهمنا تكون من عملائنا! إذا لقيت نفس المواصفات (استانلس وقص ليزر) بسعر أقل عند أي منافس، يحق لك تاخذها مننا بنفس السعر أو أقل بعد! زودني بصورة عرضهم وأبشر."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale4')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يطلب تصميم/مقاس خاص مو موجود بالموقع؟</span>
+                    <div class="answer" id="q_sale5">
+                        "ننفذ لك اللي في بالك! الخطوات: تختار أقرب شكل من المتجر، وتسوي الطلب والدفع (ويتم تسعيره على أقرب مقاس ستاندرد عندنا). بعدها ترسل لنا رسمة أو شرح واضح للتصميم اللي تبيه، والمصمم بيسوي لك (بروفة) ويرسلها لك تعتمدها قبل ما نقصها في المصنع. شغلنا تفصيل على ذوقك!"
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale5')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل أخطأ في اللوحة وبيطلب وحدة ثانية (تعويض)؟</span>
+                    <div class="answer" id="q_sale6">
+                        "حصل خير يا غالي ولا تضيق صدرك. الخطأ وارد، وعشان نعوضك وتكمل واجهتك بالشكل اللي يرضيك، بنصدر لك فاتورة للوحة الجديدة بخصم استثنائي (15%). يهمنا رضاك فوق كل شيء."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale6')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل عندكم تقسيط (تابي أو تمارا)؟</span>
+                    <div class="answer" id="q_sale7">
+                        "أكيد يا غالي! مريحينك للآخر.. تقدر تطلب اللوحة اللي بخاطرك وتقسط قيمتها على دفعات ميسرة وبدون أي فوائد عن طريق (تابي) أو (تمارا) المتوفرة في سلة المشتريات."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale7')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل الأسعار شاملة ضريبة القيمة المضافة؟</span>
+                    <div class="answer" id="q_sale8">
+                        "نعم، كل أسعارنا المعروضة في المتجر أو اللي نرسلها لك بالفاتورة هي أسعار نهائية وشاملة ضريبة القيمة المضافة (15%). ما في أي رسوم خفية."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale8')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يبي يدفع "عربون" والباقي بعدين؟</span>
+                    <div class="answer" id="q_sale9">
+                        "نعتذر منك يا غالي، نظامنا يعتمد على الدفع الكامل مقدماً لأن اللوحة تُصنع خصيصاً لك وباسمك ورقم بيتك، ولا يمكن إعادة بيعها لأي شخص آخر إذا تم الإلغاء. لكن إذا حاب تقسط المبلغ براحتك، ننصحك باستخدام (تابي أو تمارا) بالمتجر."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale9')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يقول: أنا عميل سابق وطلبت منكم قبل، وش لي؟</span>
+                    <div class="answer" id="q_sale10">
+                        "يا هلا ومسهلا بعملائنا المميزين.. بما أنك من عائلة (هوية بيتك) ورجعت تطلب منا مرة ثانية، حقك علينا الخصم. بنسوي لك خصم خاص 10% تقديراً لولائك، زودنا برقم طلبك السابق وأبشر."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale10')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">مشهور بالسناب/تيك توك يبي اللوحة مجاناً مقابل إعلان؟</span>
+                    <div class="answer" id="q_sale11">
+                        "نتشرف فيك وبمتابعينك! بالنسبة للتعاون الإعلاني، يرجى تزويدنا بروابط حساباتك وإحصائيات المشاهدات، وبرفعها لقسم التسويق عشان يتواصلون معك لترتيب آلية التعاون المناسبة للطرفين."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale11')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">السعر غالي.. ليش ما أشتري أكريليك أرخص؟</span>
+                    <div class="answer" id="q_sale12">
+                        "كلامك صحيح الأكريليك أرخص، لكنه يتكسر ويبهت لونه مع شمسنا القوية خلال أشهر. اللي نقدمه لك هو استثمار العمر (استانلس ستيل) ما يصدأ ولا يتأثر، يعطي فخامة للواجهة ويدوم معك سنين طويلة بضمان 5 سنوات. الزين يفرض نفسه!"
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale12')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يسأل: أقدر أجرب الشكل قبل الشراء؟ (فيديو/موكأب)</span>
+                    <div class="answer" id="q_sale13">
+                        "فكرة ممتازة! أرسل لنا صورة واضحة لجدار واجهتك، والمصمم بيسوي لك موكأب (تخيّل واقعي) يوضح شكل اللوحة على بيتك الفعلي قبل الشراء. بكره مباشرة بتوصلك الصورة وتشوف الفخامة بعينك."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale13')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يسأل عن العروض والتخفيضات (مواسم التخفيض)؟</span>
+                    <div class="answer" id="q_sale14">
+                        "عروضنا الموسمية تنزل في مناسبات كاليوم الوطني، رمضان، وعروض الجمعة البيضاء. تابعنا على حسابنا بالإنستقرام وفعّل الجرس عشان ما يفوتك أي عرض. أو اشترك بالنشرة البريدية في المتجر ووصلك التنبيه أولاً."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale14')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يسأل: هل أقدر أشتري الآن وأحدد الاسم بعدين؟</span>
+                    <div class="answer" id="q_sale15">
+                        "نعتذر يا غالي، لأن الطلب يدخل للمصنع مباشرة بعد الدفع، نحتاج البيانات كاملة (الاسم أو الرقم) قبل الاعتماد. لكن ما يهمك، التنفيذ ما يبدأ إلا بعد تأكيدك على البروفة، يعني عندك وقت مريح للمراجعة."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale15')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يريد يشتري لوحة كهدية لشخص ثاني؟</span>
+                    <div class="answer" id="q_sale16">
+                        "فكرة هدية راقية ومميزة جداً! كل اللي تحتاجه هو تزودنا بعنوان الشخص الوطني أو رقم مبناه. وبنعبئها في تغليف هدايا أنيق إذا طلبت. بس لو ما عندك عنوانه، يمكن تطلع العنوان بنفسه من توكلنا وتعطيك الرقم."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_sale16')">نسخ الرد</button>
+                </div>
+
+                <!-- القسم الثالث: العنوان وتفاصيل الشحن -->
+                <h2 class="section-title">3. العنوان الوطني وطرق الشحن</h2>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يسأل: كيف أعرف رقم بيتي/عنواني الوطني؟</span>
+                    <div class="answer" id="q_address1">
+                        "رقم بيتك هو عنوانك الوطني (مكون من 4 أحرف و 4 أرقام). تقدر تطلعه بـ 3 طرق سهلة:<br>
+                        1- عن طريق منصة سُبل.<br>
+                        2- عن طريق تطبيق توكلنا.<br>
+                        3- أو الأسهل، عن طريق شات الذكاء الاصطناعي بالواتساب على هالرابط: https://api.whatsapp.com/send?phone=966112898888"
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_address1')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل فيه دفع عند الاستلام؟ ولماذا؟</span>
+                    <div class="answer" id="q_address2">
+                        "نعتذر منك يا غالي، غير متوفر الدفع عند الاستلام. السبب إن اللوحة تُصنع خصيصاً لك وباسمك ورقم بيتك، ولا يمكن إعادة بيعها لأي شخص آخر إذا تم الإلغاء. الدفع الإلكتروني عندنا آمن 100% ويحفظ حقك وحقنا."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_address2')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">ما عندي عنوان وطني، أقدر أرسل اللوكيشن وخلاص؟</span>
+                    <div class="answer" id="q_address3">
+                        "يا غالي، العنوان الوطني إلزامي لإنتاج اللوحة لأنه الرقم الرسمي اللي بيوضع عليها ليُسهل وصول الخدمات والمندوبين لك مستقبلاً. تقدر تطلعه في دقيقتين عبر توكلنا وبنكون معاك خطوة بخطوة."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_address3')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل تشحنون لدول الخليج (الكويت، قطر، الإمارات)؟</span>
+                    <div class="answer" id="q_address4">
+                        "أكيد! نتشرف بخدمة عملائنا في كل دول الخليج. الشحن متاح عبر شركات شحن دولية موثوقة، وتقدر تطلب بشكل مباشر وسيتم حساب رسوم الشحن تلقائياً في السلة حسب دولتك."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_address4')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">وش هي شركة الشحن اللي تتعاملون معها؟</span>
+                    <div class="answer" id="q_address5">
+                        "نتعامل مع أفضل وأسرع شركات الشحن في المملكة (مثل أرامكس أو سمسا) لضمان وصول لوحتك بأمان وبأسرع وقت لمدينتك. وبمجرد شحنها، بنرسل لك رقم التتبع عشان تتابعها بنفسك."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_address5')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">بيتي تحت الإنشاء وأخاف تضيع، أقدر أأجل الشحن؟</span>
+                    <div class="answer" id="q_address6">
+                        "ولا يهمك. نقدر نصنع اللوحة ونجهزها، ونحتفظ فيها في مستودعاتنا بشكل آمن. متى ما صار بيتك جاهز للتركيب، عطنا خبر ونشحنها لك على طول. اطلبها الآن واستفد من السعر الحالي."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_address6')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">كم تستغرق مدة الشحن بعد الإنتاج؟</span>
+                    <div class="answer" id="q_address7">
+                        "بعد انتهاء مرحلة التصنيع والجودة، تستغرق الشحن من (2 إلى 4 أيام عمل) للمدن الرئيسية. المدن البعيدة قد تأخذ يوم أو يومين إضافيين. وبمجرد استلام المندوب اللوحة، بتوصلك رسالة برقم التتبع."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_address7')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">أقدر أغير عنوان الشحن بعد ما أطلب؟</span>
+                    <div class="answer" id="q_address8">
+                        "تغيير العنوان ممكن فقط خلال أول 24 ساعة من الطلب وقبل دخوله مرحلة الإنتاج. بعد بدء التصنيع بيانات اللوحة تكون ثابتة. تواصل معنا بأسرع وقت وبنحاول نلحق التعديل."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_address8')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">رقم التتبع ما يشتغل، وين أتواصل؟</span>
+                    <div class="answer" id="q_address9">
+                        "أحياناً يحتاج رقم التتبع 24 ساعة حتى يظهر على موقع شركة الشحن. لو مر يوم وما شتغل، زودنا برقم طلبك وبنتواصل مع شركة الشحن مباشرة ونرجع لك بتحديث فوري."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_address9')">نسخ الرد</button>
+                </div>
+
+            </div>
+
+            <!-- العمود الثاني -->
+            <div>
+                <!-- القسم الرابع: التركيب والمدن -->
+                <h2 class="section-title">4. تغطية التركيب ومشاكله</h2>
+
+                <div class="qa-box clearfix">
+                    <span class="question">ما هي المدن اللي يتوفر فيها فني للتركيب؟</span>
+                    <div class="answer" id="q_install1">
+                        "خدمة التركيب متوفرة من خلال فنيينا في المدن التالية:<br>
+                        📍 <b>الوسطى:</b> الرياض، الخرج، الدرعية، الجبيلة.<br>
+                        📍 <b>الغربية:</b> جدة، مكة، المدينة المنورة، الطائف.<br>
+                        📍 <b>الشرقية:</b> الدمام، الخبر، الجبيل، الأحساء، سيهات، القطيف، الظهران، رأس تنورة.<br>
+                        📍 <b>الجنوبية والشمالية:</b> أبها، خميس مشيط، تبوك، حائل.<br>
+                        وباقي المدن (توصيل فقط) ونرفق لك مستلزمات التركيب وفيديو شرح واضح جداً لتركيبها بنفسك أو مع أي عامل."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_install1')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل تركبون على حجر أو رخام بدون ما يتكسر؟</span>
+                    <div class="answer" id="q_install2">
+                        "أكيد يا غالي. فنيينا مدربين ومعهم معدات (ريشة دريل خاصة) للثقب في الرخام، الحجر، والبورسلان، بحيث يتم التركيب بثبات وبدون أي ضرر أو تشققات للجدار."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_install2')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">الجدار عندي مو جاهز للحين، أقدر أشتريها بدون تركيب الحين؟</span>
+                    <div class="answer" id="q_install3">
+                        "نعم بكل تأكيد. تقدر تشتريها وتخليها عندك للحفظ، ومتى ما جهز جدارك، تتواصل معنا ونرسل لك الفني للتركيب. المهم تكون اللوحة جاهزة عشان ما تتعطل وقت التشطيب النهائي."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_install3')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عندي لوحة قديمة، يقدر الفني يفكها لي؟</span>
+                    <div class="answer" id="q_install4">
+                        "أبشر، الفني يقدر يفك لك اللوحة القديمة مجاناً كخدمة إضافية لعملائنا وقت تركيب اللوحة الجديدة. بس ياليت تبلغنا مسبقاً عشان يجهز أدوات الفك المناسبة."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_install4')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">بيتي إيجار وما أبي أخرم الجدار، هل ينفع (لصق وجهين)؟</span>
+                    <div class="answer" id="q_install5">
+                        "نحن نعتمد التثبيت بالمسامير المخفية لضمان عدم سقوط اللوحة نهائياً. استخدام اللاصق ذو الوجهين (Double-sided tape) ممكن، لكن لا ننصح به ولا نضمنه لأنه قد يسقط مع حرارة الشمس العالية."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_install5')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">الفني ترك وصخ وغبار وراءه بعد التركيب!</span>
+                    <div class="answer" id="q_install6">
+                        "نعتذر منك أشد الاعتذار! هذا تصرف غير مقبول من الفني ويخالف سياسة عملنا. سيتم رفع شكوى فورية على الفني للإدارة، وحقك محفوظ. رضاك عن التجربة كاملة هو هدفنا."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_install6')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل التركيب يحتاج تمديد كهرباء؟</span>
+                    <div class="answer" id="q_install7">
+                        "لا يا غالي، اللوحات الحالية لا تتطلب أي تمديدات كهربائية أو تسليك. الفني فقط يقوم بعملية الثقب والتثبيت الميكانيكي على الجدار في غضون 15 دقيقة تقريباً."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_install7')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل تركبون يوم الجمعة أو أيام الويكند؟</span>
+                    <div class="answer" id="q_install8">
+                        "فنيين التركيب شغالين طوال أيام الأسبوع باستثناء يوم الجمعة. يتم التنسيق معك مسبقاً لتحديد الموعد اللي يناسبك خلال أيام العمل."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_install8')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">الفني غلط في موضع التركيب وخرم الجدار بالغلط!</span>
+                    <div class="answer" id="q_install9">
+                        "نعتذر منك جداً على هذا الخطأ. حقك ما يضيع. سيتم التواصل مع الفني والإدارة فوراً، وبنرسل متخصص لمعالجة ثقب الجدار وإعادة التركيب بالشكل الصحيح على حسابنا. حقك كامل محفوظ."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_install9')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">هل تركبون في الأدوار العلوية أو للفيلا كاملة؟</span>
+                    <div class="answer" id="q_install10">
+                        "بالتأكيد، فنيينا مجهزين للتركيب في جميع الأدوار. فقط أبلغنا مسبقاً بارتفاع موضع التركيب عشان يجهز الفني الأدوات المناسبة (سلم - رافعة). أحياناً قد يحتاج التركيب بالطابق العلوي تنسيق إضافي مسبق."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_install10')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">اللوحة سقطت بعد أسبوع من التركيب!</span>
+                    <div class="answer" id="q_install11">
+                        "هذا غير مقبول ونعتذر. التثبيت مضمون من الفني. أرسل لنا صورة للوضع الحالي وبنرسل فني في أقرب وقت ليثبتها من جديد بشكل محكم وبدون أي تكاليف إضافية. حقك مضمون."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_install11')">نسخ الرد</button>
+                </div>
+
+                <!-- القسم الخامس: إدارة الأزمات والمشاكل المعقدة -->
+                <h2 class="section-title">5. إدارة الأزمات، الإلغاء، والمواقف المحتملة</h2>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل دفع ويبي يلغي ويسترجع فلوسه؟ (الإقناع والرفض اللطيف)</span>
+                    <div class="answer" id="q_crisis1">
+                        "أهلاً بك يا غالي. نعتذر منك جداً، بس طلبك الآن نزل للتنفيذ في المصنع وتم بالفعل (قص المعدن بالليزر) بناءً على بيانات عنوانك الخاص. بما أن المنتج يتم تفصيله خصيصاً لك، يصعب جداً إلغاء الطلب أو استرداد المبلغ لأن المواد ما نقدر نستخدمها لعميل ثاني. ثق تماماً إن النتيجة النهائية بتسرك وتجمل واجهتك."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis1')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل غاضب جداً من تأخر الطلب (تضخيم رحلة العمل)؟</span>
+                    <div class="answer" id="q_crisis2">
+                        "حقك علينا يا غالي وما يصير خاطرك إلا طيب، نعتذر عن التأخير. لكن ودنا نوضح لك إن اللوحة تمر برحلة تصنيع دقيقة لضمان جودتها: تبدأ بـ (التصميم والمراجعة)، ثم (القص بالليزر في المصنع)، بعدها تدخل (الطلاء الحراري)، وأخيراً (الفرز من مسؤولي الجودة) قبل تسليمها لمندوب منطقتك. هذه الخطوات تاخذ وقت عشان نضمن لك لوحة تعيش سنين طويلة. أنا بتابع طلبك شخصياً الحين وأعطيك تحديث."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis2')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل استلم الطلب وفيه حرف ناقص أو خطأ بالرقم؟</span>
+                    <div class="answer" id="q_crisis3">
+                        "نعتذر منك جداً على هذا الخطأ غير المقصود. هذا حقك ومضمون عندنا. سيتم رفع طلب استبدال فوري للمصنع وتصنيع لوحة جديدة بالبيانات الصحيحة وإرسالها لك بأسرع وقت، بدون أي تكاليف إضافية عليك."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis3')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل اتصل يسأل عن طلبه وهو لسه في أيام العمل المسموحة؟</span>
+                    <div class="answer" id="q_crisis4">
+                        "يا هلا بك. طلبك الآن تحت التنفيذ الفعلي في المصنع! مثل ما هو موضح، مدة التصنيع تستغرق من (7 إلى 12 يوم عمل) لأنها تُصنع خصيصاً لك. طمن بالك، مجرد ما تنتهي مرحلة الجودة ويستلمها المندوب، بتوصلك رسالة فورية للتنسيق معك للتركيب."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis4')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل خارج مدن التركيب، استلم اللوحة ويقول ما عرفت أركبها؟</span>
+                    <div class="answer" id="q_crisis5">
+                        "ولا يهمك يا غالي، الموضوع جداً بسيط وما يحتاج فني متخصص. المرفقات اللي وصلتك فيها كل مسامير التثبيت. برسل لك الآن (فيديو تعليمي قصير) يوضح لك الخطوات بالتفصيل، وأي عامل صيانة أو كهربائي بالحي يقدر يثبتها لك في 10 دقائق."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis5')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">مندوب التركيب تأخر على العميل بالموعد؟</span>
+                    <div class="answer" id="q_crisis6">
+                        "أعتذر منك نيابة عن المندوب، أحياناً ضغط السير أو تأخر العميل السابق يسبب هذا التأخير. تم التواصل مع المندوب الآن وتنبيهه، وهو في طريقه لك. شاكرين جداً سعة صدرك وتفهمك."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis6')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يبي يغير لون اللوحة أو المقاس بعد 3 أيام من الدفع؟</span>
+                    <div class="answer" id="q_crisis7">
+                        "يا غالي، ودي أخدمك بعيوني، لكن طلبك الآن تجاوز مرحلة الاعتماد ودخل مرحلة (القص والطلاء) في المصنع. التعديل متاح فقط في أول 24 ساعة من الطلب. لكن أأكد لك إن اختيارك الحالي ممتاز وبيطلع رائع على الطبيعة."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis7')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">العميل يسأل: ليش ما فيه مسامير مع اللوحة؟ (حالة نسيان في التغليف)</span>
+                    <div class="answer" id="q_crisis8">
+                        "نعتذر منك بشدة على هذا السهو من قسم التغليف! أبشر، سيتم شحن مجموعة مسامير كاملة لك اليوم عبر شركة الشحن السريع لتصلك بأقرب وقت. حقك علينا."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis8')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يطلب تأكيد بيانات العنوان الوطني (دخول احترافي)؟</span>
+                    <div class="answer" id="q_crisis9">
+                        "أهلاً بك من جديد في هوية بيتك. عشان نضمن وصول لوحتك بكل دقة وسرعة، نحتاج منك فقط التأكيد على بيانات عنوانك الوطني: (رقم المبنى - الشارع - الحي - الرمز البريدي). بمجرد تأكيدك، يبدأ المصنع بالتنفيذ فوراً."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis9')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يقول: "اللوحة وصلتني مطعوجة/مثنية من شركة الشحن"!</span>
+                    <div class="answer" id="q_crisis10">
+                        "لا حول ولا قوة إلا بالله، حقك علينا. واضح إن الخلل من سوء تعامل شركة الشحن. أرجوك تصور لي اللوحة وتصور الكرتون، وبنرفع لك طلب استبدال فوري بمصنعنا ونصنع لك لوحة جديدة بالكامل ولا يضيق صدرك."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis10')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يقول: "شكلها طلع صغير جداً مو مثل ما تخيلت"!</span>
+                    <div class="answer" id="q_crisis11">
+                        "يا غالي اللوحة تم قصها بناءً على المقاس اللي اخترته بالطلب. لكن عشان رضاك، لو حاب تفصل مقاس أكبر بنسوي لك خصم خاص جداً (سعر التكلفة تقريباً) كتعويض لك وتكمل واجهتك بالشكل اللي يرضيك."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis11')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل غاضب جداً ويقول: "أنتم نصابين وما تردون"!</span>
+                    <div class="answer" id="q_crisis12">
+                        "محشوم يا غالي ونتفهم عصبيتك وتخوفك. نعتذر جداً عن التأخير في الرد بسبب ضغط الرسائل. احنا شركة رسمية موثقة ومعروفة، وهذا رقمنا الضريبي. طلبك قيد التنفيذ وبنرسل لك تحديث للمصنع الآن، حقك محفوظ 100%."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis12')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يقول: جاري طلب بعدي ووصلته اللوحة قبلي!</span>
+                    <div class="answer" id="q_crisis13">
+                        "أحياناً بعض التصاميم تكون بسيطة والمقاس متوفر بشكل أسرع في خط الإنتاج، وبعض التصاميم اللي فيها تفاصيل تحتاج وقت أطول في القص والطلاء والفرز. طمن بالك، لوحتك في المراحل النهائية وقريباً بتوصلك."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis13')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يقول: ما عجبني التصميم بعد ما ركبتها، أبي أرجعها!</span>
+                    <div class="answer" id="q_crisis14">
+                        "يا غالي اللوحة مصممة خصيصاً على ذوقك وبناءً على اختيارك من الموقع. المنتج المخصص ما يخضع لسياسة الاسترجاع لأنه يحمل بياناتك الخاصة. صدقني، مع الوقت بتتعود عليها وبتشوف كيف تميز واجهة بيتك عن الكل."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis14')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">العميل يهدد بتقديم شكوى لوزارة التجارة أو حماية المستهلك!</span>
+                    <div class="answer" id="q_crisis15">
+                        "لك الحق الكامل يا غالي في اتخاذ أي إجراء تشوفه مناسب، ونحن نعمل تحت مظلة وزارة التجارة وملتزمين بكافة القوانين. لكن تأكد إننا حريصين على حل مشكلتك ودياً وإرضائك لأن سمعتنا هي رأس مالنا. عطنا فرصة أخيرة لحل الإشكالية."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis15')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يطلب فاتورة ضريبية رسمية لشركته؟</span>
+                    <div class="answer" id="q_crisis16">
+                        "بالتأكيد يا غالي، نصدر فواتير ضريبية رسمية معتمدة. زودنا باسم الشركة والرقم الضريبي للشركة وعنوانها الرسمي، وبنصدر لك الفاتورة الرسمية خلال 24 ساعة من إتمام الطلب."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis16')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل يقول دفع بس ما وصله تأكيد الطلب!؟</span>
+                    <div class="answer" id="q_crisis17">
+                        "ولا يهمك، مشكلة تقنية بسيطة. الطلب موجود عندنا. زودني برقم الجوال المسجل بالمتجر أو آخر 4 أرقام من بطاقة الدفع وبتأكد لك حالة الطلب الحين وأرسل لك التأكيد يدوياً."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis17')">نسخ الرد</button>
+                </div>
+
+                <div class="qa-box clearfix">
+                    <span class="question">عميل اتصل يقول اللوحة وصلت تالفة ويريد استرجاع كامل!</span>
+                    <div class="answer" id="q_crisis18">
+                        "والله يا غالي هذا آخر شيء نبيه يصير. أرسل لنا صور واضحة للتلف من كل جهة الآن عشان نرفع شكوى على شركة الشحن. وفي نفس الوقت، سنبدأ فوراً بتصنيع لوحة بديلة كاملة ترسل لك بدون أي تكلفة. حقك كامل وما يضيع."
+                    </div>
+                    <button class="copy-btn" onclick="copyText('q_crisis18')">نسخ الرد</button>
+                </div>
+
+                <!-- القسم السادس الجديد: الاحتيال والنصب -->
+                <h2 class="section-title" style="color:#c0392b; border-right-color:#c0392b; background: rgba(192,57,43,0.05);">6. ⚠️ التعامل مع محاولات الاحتيال والنصب</h2>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> شخص يدّعي أنه من إدارة الشركة أو المدير ويطلب بيانات سرية!</span>
+                    <div class="answer" id="q_fraud1">
+                        "⚠️ تنبيه داخلي: لا تُرسل أي بيانات أو أرقام حسابات أو معلومات سرية لأي شخص يدّعي أنه من الإدارة عبر واتساب أو أي قناة غير رسمية. التواصل الإداري الرسمي يكون فقط عبر الأنظمة الداخلية المعتمدة. إذا شككت، ابلغ مباشرة مشرفك بدون تنفيذ أي طلب."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud1')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> عميل يدّعي أنه دفع مرتين (double charge) ويطلب استرداد الفرق لحساب بنكي مجهول!</span>
+                    <div class="answer" id="q_fraud2">
+                        "يا غالي، نفهم قلقك وبنتحقق فوراً. لكن سياستنا الثابتة: أي استرداد مالي يعود فقط لنفس وسيلة الدفع الأصلية المستخدمة في الطلب وبنفس الاسم. لا نستطيع التحويل لأي حساب بنكي خارجي. إذا كانت المدفوعة مزدوجة، سيتم التأكيد مع بوابة الدفع ويُعاد المبلغ للبطاقة الأصلية خلال 7 أيام عمل."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud2')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> شخص يدّعي أنه عميل غاضب ويهدد بنشر تقييمات سلبية كاذبة ما لم تعطوه المنتج مجاناً!</span>
+                    <div class="answer" id="q_fraud3">
+                        "نثمن كل تقييم حقيقي من عملائنا ونعمل دائماً على تحسين خدمتنا. أما التهديد بنشر تقييمات كاذبة مقابل الحصول على منتج مجاني، فهو ابتزاز تجاري يعاقب عليه نظام مكافحة الجرائم المعلوماتية. لن نستجيب لهذا الطلب وسنوثق المحادثة كاملة."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud3')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> شخص يرسل إيصال دفع مزور ويطلب تنفيذ الطلب بدون تأكيد فعلي!</span>
+                    <div class="answer" id="q_fraud4">
+                        "شكراً لإرسالك الإيصال. سياستنا أن أي طلب لا ينفذ إلا بعد التأكد من وصول المبلغ الفعلي لحسابنا البنكي عبر نظامنا الداخلي، وليس بالاعتماد على صور الإيصالات. بمجرد ظهور التحويل في نظامنا (عادةً خلال ساعة)، يُعتمد طلبك فوراً."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud4')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> عميل يطلب رابط دفع خاص خارج المتجر (تحويل بنكي مباشر لموظف)!</span>
+                    <div class="answer" id="q_fraud5">
+                        "يا غالي، الدفع يتم فقط عبر المتجر الإلكتروني الرسمي أو البوابات المعتمدة. لا يحق لأي موظف استقبال مدفوعات على حساباته الشخصية أو خارج الأنظمة الرسمية. أي طلب بذلك اعتبره احتيالاً وأبلغنا فوراً. رابط المتجر الرسمي هو الطريق الوحيد."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud5')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> شخص يتصل مدعياً أنه "موظف بنك" يحتاج رمز OTP أو بيانات الدفع لـ"تأكيد الطلب"!</span>
+                    <div class="answer" id="q_fraud6">
+                        "⚠️ تنبيه عاجل للسفراء: لا يوجد أي موظف من البنك أو من الشركة يحتاج رمز التحقق OTP الخاص بك أو بالعميل. هذا أسلوب نصب معروف. لا تُكمل المكالمة، أغلق الهاتف فوراً وبلّغ مشرفك أو العميل بضرورة التبليغ للبنك. لا تُشارك أي رمز تحت أي ظرف."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud6')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> عميل يدّعي أنه لم يستلم الطلب لكن تتبع الشحن يؤكد التسليم!</span>
+                    <div class="answer" id="q_fraud7">
+                        "يا غالي، نظام التتبع يظهر أن الطلب تم تسليمه بتاريخ (كذا) والاستلام مؤكد. في هذه الحالة نطلب منك: (1) التحقق مع أهل البيت أو الحارس إذا استلموا بالنيابة. (2) تصوير المكان الذي يُفترض أن التسليم تم فيه. سنتواصل مع شركة الشحن للحصول على صورة التسليم أو توقيع المستلم للتأكيد."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud7')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> شخص يطلب "تجربة" اللوحة ويعدك بالدفع بعد ما يشوفها على الطبيعة!</span>
+                    <div class="answer" id="q_fraud8">
+                        "شكراً لثقتك يا غالي! لكن منتجاتنا تُصنع ولا تُعرض للتجربة أو الإرجاع لأنها مخصصة لعنوانك وبياناتك. الدفع مسبق دائماً، وضمانتك هي البروفة التصميمية التي ترسل لك قبل القص للاعتماد. لا شيء يدخل الإنتاج بدون موافقتك."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud8')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> عميل يدّعي أنه طلب قبل ويريد لوحة ثانية "مجاناً" كتعويض عن تأخير لا نجد له أثر في السجلات!</span>
+                    <div class="answer" id="q_fraud9">
+                        "يا غالي، طلبك مهم بالنسبة لنا. عشان نتحقق من أي تأخير، نحتاج منك: رقم الطلب الأصلي - تاريخ الشراء - وسيلة الدفع المستخدمة. إذا تأكد وجود خطأ فعلي من جهتنا، ستُعوَّض بالكامل. لكن بدون توثيق الطلب الأصلي، لا يمكن تنفيذ أي تعويض."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud9')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> حساب وهمي ينتحل صفة هوية بيتك ويطلب من عملائنا الدفع له!</span>
+                    <div class="answer" id="q_fraud10">
+                        "تنبيه مهم: إذا تواصل معك أي حساب يدّعي أنه (هوية بيتك) ويطلب الدفع لأرقام غير موقعنا الرسمي، فهو حساب مزيف. تأكد دائماً أن الدفع يتم فقط عبر متجرنا الرسمي. حساباتنا الموثّقة بعلامة التحقق فقط هي الرسمية. لا تتجاوب مع أي رسالة مشبوهة وبلّغنا فوراً."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud10')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> شخص يدّعي أنه موزع أو وكيل موثوق ويطلب سعر الجملة أو كمية كبيرة بدون دفع مسبق!</span>
+                    <div class="answer" id="q_fraud11">
+                        "يا غالي، نرحب بأي تعاون تجاري رسمي! لكن أي طلب جملة أو وكالة يمر عبر قسم المبيعات الرسمي فقط، ويُشترط دائماً الدفع المسبق كامل أو دفع عربون موثق بعقد. لا يوجد أي اتفاقية دفع آجل لأي جهة مهما كانت. أرسل بياناتك الرسمية لنتواصل معك عبر القنوات الصحيحة."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud11')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> عميل يرسل كود خصم "حصلت عليه من مصدر غير رسمي" ويطلب تطبيقه!</span>
+                    <div class="answer" id="q_fraud12">
+                        "يا غالي، لا يوجد أكواد خصم نوزعها خارج منصاتنا الرسمية (المتجر أو حساباتنا الموثقة). الكود اللي وصلك قد يكون مزور أو منتهي الصلاحية. كودات الخصم الصحيحة تُطبق تلقائياً في صفحة الدفع بمجرد إدخالها. إذا ما اشتغل، فهو غير صالح وما نقدر نطبقه يدوياً."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud12')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> عميل يقول "صديقك الموظف وعدني بسعر خاص" ويطلب تطبيق خصم كبير!</span>
+                    <div class="answer" id="q_fraud13">
+                        "يا غالي، لا يحق لأي موظف الوعد بخصومات خارج الصلاحيات المحددة. الخصومات تُعطى فقط ضمن نظام الشركة وبحدود واضحة. إذا وعدك أي شخص بشيء خارج هذا النظام، فهو وعد شخصي لا تلتزم به الشركة. بنسوي لك الخصم المعتمد حسب سياستنا وهو الأنسب."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud13')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> شخص يتصل بصوت متقطع يدّعي أن "المنظومة ولّدت خطأ" في طلبه ويطلب بياناتك الشخصية!</span>
+                    <div class="answer" id="q_fraud14">
+                        "⚠️ تنبيه عاجل: هذا أسلوب نصب صوتي معروف (Vishing). لا تُعطي أي بيانات. الشركة لا تتصل بك لتطلب معلوماتك الشخصية أو بيانات بطاقتك تحت أي مسمى. أغلق المكالمة وبلّغنا بالرقم الذي اتصل منه. أبلغ العميل بذلك فوراً إذا تلقيت مثل هذا البلاغ."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud14')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> عميل يرسل رابط "تقييم" يطلب منك تسجيل الدخول بحساب الشركة!</span>
+                    <div class="answer" id="q_fraud15">
+                        "⚠️ احذر! الروابط الخارجية التي تطلب بيانات تسجيل الدخول هي روابط تصيد (Phishing). لا تضغط على أي رابط مجهول المصدر ولا تُدخل أي كلمة مرور. احذف الرسالة فوراً وبلّغ قسم تقنية المعلومات. التقييمات الحقيقية تتم عبر المتجر مباشرة فقط."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud15')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> شخص يدّعي أنه محامٍ ويهدد بـ"دعوى قضائية فورية" ما لم يُستَرجع المبلغ خلال ساعة!</span>
+                    <div class="answer" id="q_fraud16">
+                        "يا غالي، لديك الحق الكامل في اللجوء للجهات القانونية. نحن شركة رسمية ملتزمة بالأنظمة. لكن أي استرداد يمر عبر إجراءات محددة وموثقة وليس تحت الضغط أو التهديد. سنوثق هذه المحادثة ونتعامل معها رسمياً عبر مستشارنا القانوني. طلبك سيُدرس بموضوعية ضمن الأنظمة المعمول بها."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud16')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> شخص يطلب "مراجعة الطلب" ويحاول إقناعك بتعديل سعر الفاتورة في النظام!</span>
+                    <div class="answer" id="q_fraud17">
+                        "⚠️ تنبيه داخلي: لا يحق لأي سفير خدمة عملاء تعديل أسعار الفواتير في النظام بشكل يدوي خارج الصلاحيات المعتمدة. أي طلب تعديل يمر عبر المشرف المباشر وبتوثيق رسمي. كل تعديل غير مصرح يُعتبر مخالفة صريحة."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud17')">نسخ التنبيه</button>
+                </div>
+
+                <div class="qa-box fraud-alert clearfix">
+                    <span class="question"><span class="fraud-badge">احتيال</span> عميل يدّعي أنه مريض وظروفه صعبة ويطلب اللوحة "مجاناً" كإحسان!</span>
+                    <div class="answer" id="q_fraud18">
+                        "يا غالي، الله يشفيك ويعافيك. نقدر ظروفك جداً. لكن الشركة ليست جهة إحسان رسمية، وأي منح مجانية يحتاج موافقة مختلفة. ما نقدر نقدمه هو أفضل خصم ممكن ضمن صلاحياتنا. وإذا تواصلت مع إدارة الشركة عبر القنوات الرسمية وعرضت وضعك، فالقرار يعود لهم."
+                    </div>
+                    <button class="copy-btn fraud-copy-btn" onclick="copyText('q_fraud18')">نسخ التنبيه</button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- نصائح التميز الوظيفي -->
+        <div class="mt-12 bg-[#003554] text-white p-8 rounded-xl shadow-inner border-4 border-dashed border-[#fdfaf6]">
+            <h3 class="text-2xl font-bold mb-4 text-center text-[#fdfaf6]">💡 دليلك لاحتواء العميل والرد الذكي</h3>
+            <div class="grid grid-cols-3 gap-6 text-sm">
+                <div>
+                    <h4 class="font-bold text-lg mb-2 text-[#66b2ff]">قاعدة التضخيم:</h4>
+                    <p>عند الشكوى من التأخير أو طلب الإلغاء، دائماً استخدم مصطلحات: "القص بالليزر"، "الطلاء الحراري"، "مسؤولي الجودة"، "تصنيع مخصص". العميل يهدأ عندما يشعر أن العمل دقيق واحترافي وليس مجرد طباعة سريعة.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-2 text-[#66b2ff]">قاعدة الإلغاء:</h4>
+                    <p>لا تقل "ممنوع الإلغاء"، بل قل: "يصعب الإلغاء لأن اللوحة تم قصها باسمك ومقاسك ولا يمكن بيعها لغيرك". قدم السبب المنطقي قبل الرفض.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-2 text-[#66b2ff]">قاعدة الخصومات:</h4>
+                    <p>اجعل الخصم يبدو كأنه (مبادرة شخصية منك) لتقدير العميل، لا تعطيه بشكل آلي. هذا يرفع نسبة إتمام البيع ويجعل العميل يشعر بالتميز.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم تنبيهات الاحتيال الداخلية -->
+        <div class="mt-8 p-8 rounded-xl border-4 border-dashed" style="background: rgba(192,57,43,0.06); border-color: #c0392b;">
+            <h3 class="text-2xl font-bold mb-4 text-center" style="color:#c0392b;">🛡️ قواعد الحماية من الاحتيال - واجب الحفظ</h3>
+            <div class="grid grid-cols-3 gap-6 text-sm" style="color:#1a1a1a;">
+                <div>
+                    <h4 class="font-bold text-lg mb-2" style="color:#c0392b;">القاعدة الذهبية:</h4>
+                    <p>لا تحوّل أي أموال ولا تُدخل أي بيانات لأي جهة دون التحقق من هويتها عبر القنوات الرسمية الداخلية. الضغط الزمني ("دلوقتي وإلا...") هو علامة احتيال بحد ذاتها.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-2" style="color:#c0392b;">ثلاثة "لا" ثابتة:</h4>
+                    <p>لا رمز OTP لأي أحد. لا تحويل لحسابات خارجية. لا تنفيذ طلبات بدون توثيق الدفع في النظام الداخلي فعلياً. هذه الثلاثة غير قابلة للنقاش تحت أي ظرف.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-2" style="color:#c0392b;">عند الشك:</h4>
+                    <p>إذا شككت في أي طلب أو شخص، قاعدتك: أوقف التواصل، وثّق المحادثة، وبلّغ مشرفك فوراً. التسرع في تنفيذ طلبات مشبوهة مسؤوليتك الشخصية.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-info">
+            <p>جميع الحقوق محفوظة لـ © هوية بيتك 2026 | السجل التجاري: 1010460174</p>
+            <p class="mt-2 text-xs">تم التحديث والتطوير ليكون المرجع الأول والأضخم لكل سفير خدمة عملاء.</p>
+        </div>
+    </div>
+
+    <script>
+        function copyText(id) {
+            const text = document.getElementById(id).innerText;
+            const tempInput = document.createElement("textarea");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "تم النسخ! ✅";
+            btn.style.background = "#28a745";
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = btn.classList.contains('fraud-copy-btn') ? "#c0392b" : "#003554";
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
